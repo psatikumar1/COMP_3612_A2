@@ -60,19 +60,19 @@
 
         <!--NEW BRANDS -- Maybe add this? Just for more content on the HOME view-->
         <!--FEATURED PRODUCTS-->
-        <section id = "featured-products" class="flex-1 my-5">
+        <section id = "featured-products" class="flex-1 my-5 ">
             <h2 class="text-3xl font-semibold mb-5">Featured</h2>
             <!--Using flex here rather than grid because the idea would be for featured products to change. Grid doesn't do this as easily. Solved it faster when I tried changing to flex to see what would happen-->
-            <div id = "product-cards" class="flex flex-wrap justify-center gap-6">
-                <div class="product-card w-56 h-max flex flex-col items-center hover:scale-103 duration-200">
-                    <div class="product-card-button w-full" data-product-id = "2"> <!--producte is loaded with this data-product-id-->
+            <section id = "featured-product-cards" class="flex flex-row flex-wrap my-4 w-full items-center justify-center gap-6">
+                <!-- <div class="product-card w-70 h-max flex flex-col items-center bg-white rounded-xl p-3 shadow-sm hover:-translate-y-1 hover:shadow-lg">
+                    <div class="product-card-button w-full" data-product-id="2">
                         <div class="product-card-img bg-stone-200 hover:cursor-pointer aspect-square">
-                            <img src="https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/thumbnail.webp" alt = "EyeShadow pallete with mirror" class="w-full hover: cursor-pointer">
+                            <img class="w-full" src="https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/thumbnail.webp">
                         </div>
                         <div class="product-info text-left grid gap-1 mt-2">
-                            <a href="#single-product" class="hover:cursor-pointer hover:underline text-[16px] grid gap-1">
+                            <a class="hover:cursor-pointer hover:underline text-[16px] grid gap-1">
                                 <h2 class="product-card-brand font-semibold">Glamour Beauty</h2>
-                                <h3 class="product-card-name">Eyeshadow Palette with Mirror</h3>
+                                <h3 class="product-card-name">Eyeshadow Pallete with Mirror</h3>
                             </a>
                             <div class="product-card-price flex flex-wrap gap-2">
                                 <p class="original-product-price strikethrough"><s>$19.99</s></p>
@@ -84,10 +84,9 @@
                     <button class="add-to-cart-btn my-1.5 bg-stone-800 rounded-md w-full text-white text-[16px] font-semibold py-1.5 hover:cursor-pointer hover:bg-stone-700">
                         Add to Cart
                     </button>
-                </div>
-            </div>
+                </div> -->
+            </section>
         </section>
-
     </article>
 
     <!---BROWSE VIEW--->
