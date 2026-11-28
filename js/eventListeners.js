@@ -186,7 +186,7 @@ function displayBrowseProducts(products, categoryName){
  */
 function createBrowseProductCard(product){
     const card = document.createElement("article");
-    card.className = "product-card bg-white p-3";
+    card.className = "product-card bg-white p-3 rounded-xl shadow-sm duration-200 hover:-translate-y-1 hover: shadow-lg";
 
     const link = document.createElement("a");
     link.href = "#single-product";
@@ -501,8 +501,10 @@ function createCartProductCell(item){
  * to the functions that are called when clicked
  */
 export function installHomeProductEventListeners(){
-    const card = document.querySelector("#home .product-card-button");
-    card.addEventListener("click", openHomeProduct); 
+    const cards = document.querySelectorAll("#home .product-card-button");
+    for(let card of cards){
+        card.addEventListener("click", openHomeProduct);
+    } 
 }
 
 /** 
