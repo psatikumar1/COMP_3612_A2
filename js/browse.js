@@ -106,7 +106,7 @@ function showProducts(visibleProducts) {
 
 function createCard(product) {
     const productCard = document.createElement("div");
-    productCard.className = "product-card w-full h-max flex flex-col items-center bg-white rounded-xl p-3 shadow-sm hover:-translate-y-1 hover:shadow-lg"; //https://tailwindcss.com/docs/translate
+    productCard.className = "product-card w-full h-max flex flex-col items-center bg-white duration-200 rounded-xl p-3 shadow-sm hover:-translate-y-1 hover:shadow-lg"; //https://tailwindcss.com/docs/translate
     const productCardBtn = createCardButton(product); 
     productCard.append(productCardBtn);
     return productCard;
@@ -120,9 +120,9 @@ function createCardButton(product) {
     cardButton.addEventListener("click", openHomeProduct);
     
     const productCardImgContainer = document.createElement("div");
-    productCardImgContainer.className = "product-card-img bg-stone-200 hover:cursor-pointer aspect-square";
+    productCardImgContainer.className = "product-card-img bg-stone-200 hover:cursor-pointer aspect-square rounded-lg overflow-hidden";
     const img = document.createElement("img");
-    img.className = "w-full";
+    img.className = "w-full duration-300 hover:scale-110";
     img.src = product.thumbnail;
     productCardImgContainer.appendChild(img);
 
