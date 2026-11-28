@@ -104,11 +104,14 @@ function showProducts(visibleProducts) {
     }
 }
 
-function createCard(product) {
+export function createCard(product) {
     const productCard = document.createElement("div");
-    productCard.className = "product-card w-full h-max flex flex-col items-center bg-white rounded-xl p-3 shadow-sm hover:-translate-y-1 hover:shadow-lg"; //https://tailwindcss.com/docs/translate
-    const productCardBtn = createCardButton(product); 
-    productCard.append(productCardBtn);
+    productCard.className = "product-card w-full h-full flex flex-col items-center bg-white rounded-xl p-3 shadow-sm hover:-translate-y-1 hover:shadow-lg"; //https://tailwindcss.com/docs/translate
+    const productCardBtn = createCardButton(product);
+    const addToCartBtn = document.createElement("button");
+    addToCartBtn.className = "add-to-cart-btn my-1.5 bg-stone-800 rounded-md w-full text-white text-[16px] font-semibold py-1.5 hover:cursor-pointer hover:bg-stone-700";
+    addToCartBtn.textContent = "Add to Cart";
+    productCard.append(productCardBtn, addToCartBtn);
     return productCard;
 }
 
@@ -175,7 +178,7 @@ function inPriceRange(price, range) {
 }
 
 function discountedPrice(price, discount) {
-    discount = discount / 100;
+    discount = 1 - (discount / 100);
     return Math.round(price * discount * 100) / 100;
 }
 
@@ -236,7 +239,7 @@ function populateBrandsAccordion(accordion, products) {
                 brandList.push(product.brand);
             } 
         }
-        return brandList;
+        return brandList.sort();
     }
 
 }
@@ -257,7 +260,7 @@ function populateCategoriesAccordion(accordion, products) {
                 categoriesList.push(product.category);
             }
         }
-        return categoriesList;
+        return categoriesList.sort();
     }
 }
 
@@ -384,7 +387,7 @@ function populateTagsAccordion(accordion, products) {
                 }
             }
         }
-        return tagList;
+        return tagList.sort();
     }
 
 }
