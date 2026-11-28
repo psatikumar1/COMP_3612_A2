@@ -500,15 +500,17 @@ function createCartProductCell(item){
  * COnnect the home product card and the product detail buttons
  * to the functions that are called when clicked
  */
-export function installHomeProductEventListeners(){
-    const card = document.querySelector("#home .product-card-button");
-    card.addEventListener("click", openHomeProduct); 
+export function installHomeProductEventListeners() {
+    const cards = document.querySelectorAll("#home .product-card-button");
+    for (const card of cards) {
+        card.addEventListener("click", openHomeProduct); 
+    }
 }
 
 /** 
  * Load and display the clicked home product 
  */
-export async function openHomeProduct(event){
+export async function openHomeProduct(event) {
     event.preventDefault();
 
     const card = event.currentTarget;
@@ -519,7 +521,7 @@ export async function openHomeProduct(event){
     const home = document.querySelector("#home");
 
     //If a request fails
-    if (product == null){
+    if (product == null) {
         alert("product couldnt be loaded");
         return;
     }
@@ -533,7 +535,7 @@ export async function openHomeProduct(event){
  * Displays the details of a product on the single product view page
  * 
  */
-function displayProduct(product){
+function displayProduct(product) {
     currentProduct = product;
     setProductText(".product-title", product.title);
     setProductText(".product-description", product.description);
