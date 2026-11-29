@@ -93,7 +93,7 @@ function updateProductsShowing(products) {
     showProducts(visibleProducts);
 }
 
-function showProducts(visibleProducts) {
+export function showProducts(visibleProducts) {
     console.log(`Displaying: ${visibleProducts.length} products`);
 
     const searchResults = document.querySelector("#search-results");
@@ -176,7 +176,7 @@ function inPriceRange(price, range) {
 
 function discountedPrice(price, discount) {
     discount = discount / 100;
-    return Math.round(price * discount * 100) / 100;
+    return Math.round(price * (1 -discount) * 100) / 100;
 }
 
 function installBrowseAccordions(products) {

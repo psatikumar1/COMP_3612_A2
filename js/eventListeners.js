@@ -2,6 +2,7 @@ import { Accordion } from "./accordion.js";
 import { ViewManager } from "./viewManager.js";
 import { fetchData } from "./dataFetcher.js";
 import { fetchProduct } from "./dataFetcher.js";
+import {showProducts} from "./browse.js";
 
 let currentProduct = null;
 let cart = [];
@@ -161,8 +162,9 @@ async function openCategoryProducts(category, categoryName){
 function displayBrowseProducts(products, categoryName){
 
     //Clear the previous results and filters
-    const results = document.querySelector("#search-results");
-    results.textContent = "";
+    //const results = document.querySelector("#search-results");
+    //results.textContent = "";
+    
     const filter = document.querySelector("#selected-filters ul");
     filter.textContent = "";
     
@@ -175,15 +177,16 @@ function displayBrowseProducts(products, categoryName){
     const sortOrder = document.querySelector("#sort-order-dropdown");
     sortOrder.value = "P-Name_AZ";
 
-    for(let product of products){
+    /*for(let product of products){
         const card = createBrowseProductCard(product);
         results.appendChild(card);
-    }
+    }*/
+    showProducts(products);
 }
 
 /**
  * Creates a product card in the Browse page
- */
+
 function createBrowseProductCard(product){
     const card = document.createElement("article");
     card.className = "product-card bg-white p-3 rounded-xl shadow-sm duration-200 hover:-translate-y-1 hover: shadow-lg";
@@ -213,7 +216,7 @@ function createBrowseProductCard(product){
     card.appendChild(link);
 
     return card;
-}
+} */
 
 
 
