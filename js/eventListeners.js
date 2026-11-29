@@ -552,12 +552,13 @@ function displayProduct(product){
     setProductText(".product-rating", stars + " " + product.rating + " / 5");
 
     const image = document.querySelector(".product-image");
-    image.src = product.images[0];
+    image.src = product.thumbnail;
     image.alt = product.title;
 
     const quantity = document.querySelector(".product-quantity");
     quantity.value = 1;
 
+    displayProductImages(product); // To show rest of the images from JSON in Single product view page 
     displayProductTags(product.tags);
     displayProductSpecifications(product);
     displayProductReviews(product.reviews);
@@ -587,6 +588,26 @@ function getStars(rating){
         }
     }
     return stars;
+}
+
+/**
+ * Displays the product images under the thumbnail
+ */
+function displayProductImages(product){
+    const list = document.querySelector(".product-images-list");
+    list.textContent = "";
+    if (product.images){ //JSON contains additional images
+        for (const imageUrl of product.images){
+            const item = document.createElement("li");
+            const image = document.createElement("img");
+            image.src = imageUrl;
+            image.className = "h-23 w-24 bg-stone-100 object-contain";
+
+            item.appendChild(image);
+            list.appendChild(item);
+
+        }
+    }
 }
 
 /**

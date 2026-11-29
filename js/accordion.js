@@ -39,7 +39,7 @@ export function Accordion(parent) {
      */
     this.destroy = () => {
         this.dropdownButton.removeEventListener("click", this.toggle);
-        this.filterList.innerHTML = "";
+        this.filterList.textContent = "";
     }
 
     

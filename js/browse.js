@@ -97,7 +97,7 @@ export function showProducts(visibleProducts) {
     console.log(`Displaying: ${visibleProducts.length} products`);
 
     const searchResults = document.querySelector("#search-results");
-    searchResults.innerHTML = "";
+    searchResults.textContent = "";
     for (const product of visibleProducts) {
         const productCard = createCard(product);
         searchResults.appendChild(productCard);
