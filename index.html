@@ -6,40 +6,40 @@
     <link href="./src/output.css" rel="stylesheet">
     <title>COMP3612 Store</title>
 </head>
-<body class="flex min-h-screen flex-col text-sm">
+<body class="flex min-h-screen flex-col text-sm bg-mist-200 text-stone-800">
 
-<header class="flex items-center justify-between bg-amber-800 py-5 px-40">
+<header class="flex items-center justify-between bg-amber-800 py-5 px-40 shadow-md">
     <!--LOGO-->
     <div class="items-center">
         <!--This will have to have some JS behind it to hide the current view and load the HOME view-->
-        <button type="button" id = "logo-btn" class="hover:cursor-pointer"> 
-            <img src="assets/comp3612_logo.webp" class="overflow-none h-15 min-w-full" />
+        <button type="button" id = "logo-btn" data-view="home" class="hover:cursor-pointer"> 
+            <img src="assets/comp3612_logo.webp" class="overflow-none h-12 min-w-full" />
         </button>
     </div>
     <!--Nav to views-->
     <nav id = "nav-bar" class="flex items-center justify-center">
         <ul class="flex items-center gap-4 text-amber-900">
             <li>
-                <button type="button" id = "home-view-btn" class="nav-button bg-amber-100 font-semibold rounded-sm px-4 py-1.5 hover:bg-amber-200 hover:cursor-pointer">Home</button>
+                <button type="button" id = "home-view-btn" data-view="home" class="nav-button bg-amber-100 font-semibold rounded-sm px-4 py-1.5 hover:bg-amber-200 hover:cursor-pointer">Home</button>
             </li>
             <li class="bg-amber-100 w-[1px] h-8"></li>
             <li>
-                <button type="button" id = "browse-view-btn" class="nav-button bg-amber-100 font-semibold rounded-sm px-4 py-1.5 hover:bg-amber-200 hover:cursor-pointer">Browse Products</button>
+                <button type="button" id = "browse-view-btn" data-view="browse" class="nav-button bg-amber-100 font-semibold rounded-sm px-4 py-1.5 hover:bg-amber-200 hover:cursor-pointer">Browse Products</button>
             </li>
             <li class="bg-amber-100 w-[1px] h-8"></li>
             <li>
-                <button type="button" id = "category-view-btn" class="nav-button bg-amber-100 font-semibold rounded-sm px-4 py-1.5 hover:bg-amber-200 hover:cursor-pointer">Shop by Category</button>
+                <button type="button" id = "category-view-btn" data-view="category" class="nav-button bg-amber-100 font-semibold rounded-sm px-4 py-1.5 hover:bg-amber-200 hover:cursor-pointer">Shop by Category</button>
             </li>
             <li class="bg-amber-100 w-[1px] h-8"></li>
             <li>
-                <button type="button" id = "about-view-btn" class="nav-button bg-amber-100 font-semibold rounded-sm px-4 py-1.5 hover:bg-amber-200 hover:cursor-pointer">About</button>
+                <button type="button" id = "about-view-btn" class="about-button nav-button bg-amber-100 font-semibold rounded-sm px-4 py-1.5 hover:bg-amber-200 hover:cursor-pointer">About</button>
             </li>
         </ul>
     </nav>
 
     <!--CART-->
     <div id = "nav-cart-container" class="flex gap-2 text-amber-900 bg-amber-100 font-semibold rounded-sm px-4 py-2 hover:bg-amber-200 hover:cursor-pointer">
-        <button type="button" id = "cart-view-btn" href="#" class="items-center flex gap-2 hover:cursor-pointer">
+        <button type="button" id = "cart-view-btn" href="#" data-view="cart" class="items-center flex gap-2 hover:cursor-pointer">
             <span class="items-center">Cart</span>
             <span id="cart-btn" class="bg-amber-900 text-white px-2 py-0.5 rounded-sm">0</span>
         </button>
@@ -53,7 +53,7 @@
     <!---HOME VIEW--->
     <article id = "home" class="page-view w-full">
         <!--HERO-->
-        <div id="hero">
+        <div id = "hero" class = "relative mt-4 overflow-hidden rounded-2xl shadow-lg">
             <!--Image taken and edited by Ty W. MRU Logo from www.mtroyal.ca-->
             <img src="assets/comp3612_hero.webp" class="w-full h-90 object-cover">
         </div>
@@ -61,18 +61,18 @@
         <!--NEW BRANDS -- Maybe add this? Just for more content on the HOME view-->
         <!--FEATURED PRODUCTS-->
         <section id = "featured-products" class="flex-1 my-5">
-            <h2 class="text-3xl font-semibold mb-5">Featured</h2>
+            <h2 class="text-3xl font-semibold mb-5 w-fit border-b-4 border-amber-400 pb-1">Featured</h2>
             <!--Using flex here rather than grid because the idea would be for featured products to change. Grid doesn't do this as easily. Solved it faster when I tried changing to flex to see what would happen-->
-            <div id = "product-cards" class="flex flex-wrap justify-center gap-6">
-                <div class="product-card w-56 h-max flex flex-col items-center hover:scale-103 duration-200">
-                    <div class="product-card-button w-full">
+            <section id = "featured-product-cards" class="flex flex-row flex-wrap my-4 w-full items-center justify-center gap-6">
+                <!-- <div class="product-card w-70 h-max flex flex-col items-center bg-white rounded-xl p-3 shadow-sm hover:-translate-y-1 hover:shadow-lg">
+                    <div class="product-card-button w-full" data-product-id="2">
                         <div class="product-card-img bg-stone-200 hover:cursor-pointer aspect-square">
-                            <img src="https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/thumbnail.webp" class="w-full">
+                            <img class="w-full" src="https://cdn.dummyjson.com/product-images/beauty/eyeshadow-palette-with-mirror/thumbnail.webp">
                         </div>
                         <div class="product-info text-left grid gap-1 mt-2">
-                            <a href="#" class="hover:cursor-pointer hover:underline text-[16px] grid gap-1">
-                                <h2 class="product-card-brand font-semibold">Calvin Klein</h2>
-                                <h3 class="product-card-name">Eyeshadow Palette with Mirror</h3>
+                            <a class="hover:cursor-pointer hover:underline text-[16px] grid gap-1">
+                                <h2 class="product-card-brand font-semibold">Glamour Beauty</h2>
+                                <h3 class="product-card-name">Eyeshadow Pallete with Mirror</h3>
                             </a>
                             <div class="product-card-price flex flex-wrap gap-2">
                                 <p class="original-product-price strikethrough"><s>$19.99</s></p>
@@ -84,26 +84,25 @@
                     <button class="add-to-cart-btn my-1.5 bg-stone-800 rounded-md w-full text-white text-[16px] font-semibold py-1.5 hover:cursor-pointer hover:bg-stone-700">
                         Add to Cart
                     </button>
-                </div>
-            </div>
+                </div> -->
+            </section>
         </section>
-
     </article>
 
     <!---BROWSE VIEW--->
     <article id = "browse" class="page-view flex flex-row my-4 w-full justify-start w-full hidden">
-        <section id="filter" class="flex flex-col gap-4 px-5 py-2 bg-stone-100 min-w-60 h-max">
+        <section id="filter" class="flex flex-col gap-4 px-5 py-2 bg-stone-100 min-w-60 h-max rounded-xl shadow-sm">
             <div class="flex justify-between items-center">
                 <h2 class="text-amber-900 font-semibold text-xl">Filters</h2>
                 <!--THIS IS HIDDEN UNTIL A FILTER IS SELECTED-->
-                <button id="reset-filters" class="remove-filter-button flex items-center gap-1 border border-stone-300 p-1 hover:bg-stone-300 hidden">
+                <button id="reset-filters" class="remove-filter-button flex items-center gap-1 border rounded-sm border-stone-300 p-1 hover:bg-stone-300 hover:cursor-pointer hidden">
                     <img src="assets/x_button.svg" class="w-4 h-4">
                     <span class="filter-text pb-0.5">Reset Filters</span>
                 </button>
             </div>
-            <div id="brand-accordion">
+            <div id="brand-accordion" class="filter-accordion" data-filter="brands">
                 <button id="brands-filter-dropdown" class="flex w-full items-center justify-between hover:cursor-pointer">
-                    <h2 class="font-semibold text-lg">Brand</h2>
+                    <span class="font-semibold text-lg">Brand</span>
                     <img src="assets/arrow_drop_down.svg" alt="brands drop down hide button" class="rotate-90 duration-200"/>
                 </button>
                 <!--Button needs to drop down the list. BELOW IS FOR TESTING. COMMENT OUT AND LEAVE AS EXAMPLE -->
@@ -118,9 +117,9 @@
                     </li> -->
                 </ul> 
             </div>
-            <div id="category-accordion">
+            <div id="category-accordion" class="filter-accordion" data-filter="categories">
                 <button id="category-filter-dropdown" class="flex w-full items-center justify-between hover:cursor-pointer">
-                    <h2 class="font-semibold text-lg">Categories</h2>
+                    <span class="font-semibold text-lg">Categories</span>
                     <img src="assets/arrow_drop_down.svg" alt="category drop down hide button" class="rotate-90 duration-200"/>
                 </button>
                 <ul id="category-dropdown-list" class="hidden transition-all ease-out">
@@ -132,9 +131,9 @@
                     </li> -->
                 </ul>
             </div>
-            <div id="tags-accordion">
+            <div id="tags-accordion" class="filter-accordion" data-filter="tags">
                 <button id="tags-filter-dropdown" class="flex w-full items-center justify-between hover:cursor-pointer">
-                    <h2 class="font-semibold text-lg">Tags</h2>
+                    <span class="font-semibold text-lg">Tags</span>
                     <img src="assets/arrow_drop_down.svg" alt="tags drop down hide button" class="rotate-90 duration-200"/>
                 </button>
                 <ul id="tags-dropdown-list" class="hidden transition-all ease-out">
@@ -146,9 +145,9 @@
                     </li> -->
                 </ul>
             </div>
-            <div id="price-accordion">
+            <div id="price-accordion" class="filter-accordion" data-filter="price">
                 <button id="price-filter-dropdown" class="flex w-full items-center justify-between hover:cursor-pointer">
-                    <h2 class="font-semibold text-lg">Price</h2>
+                    <span class="font-semibold text-lg">Price</span>
                     <img src="assets/arrow_drop_down.svg" alt="price drop down hide button" class="rotate-90 duration-200"/>
                 </button>
                 <ul id="price-dropdown-list" class="hidden transition-all ease-out">
@@ -160,27 +159,30 @@
                     </li> -->
                 </ul>
             </div>
-            <div id="rating-accordion">
+            <div id="rating-accordion" class="filter-accordion" data-filter="rating">
                 <button id="rating-filter-dropdown" class="flex w-full items-center justify-between hover:cursor-pointer">
-                    <h2 class="font-semibold text-lg">Rating</h2>
+                    <span class="font-semibold text-lg">Rating</span>
                     <img src="assets/arrow_drop_down.svg" alt="rating drop down hide button" class="rotate-90 duration-200"/>
                 </button>
                 <ul id="rating-dropdown-list" class="hidden transition-all ease-out">
                     <!-- <li class="ml-2">
                         <label class="flex hover:cursor-pointer">
                             <input type="checkbox"/>
-                            <span class="pl-2 text-[16px]">Essence</span>
+                            <div class=flex space-between>
+                                <span class="pl-2 text-[16px]">Essence</span>
+                                <span class="pl-2 text-[16px]">$Price/rating/tag</span>
+                            </div>
                         </label>
                     </li> -->
                 </ul>
             </div>
 
         </section>
-        <section id="result" class="flex-1 ml-2 bg-stone-100 px-5 py-2 w-full">
+        <section id="result" class="flex-1 ml-2 bg-stone-100 px-5 py-2 w-full rounded-xl shadow-sm">
             <div class="flex items-center gap-4">
-                <div id="sort-order-container" class="border border-stone-300 rounded-sm p-2">
+                <div id="sort-order-container" class="border border-stone-300 rounded-sm p-2 rounded-sm bg-indigo-300">
                     <!--Use a "change" listener for the entire select-->
-                    <select id="sort-order-dropdown" class="text-stone-600 hover:cursor-pointer">
+                    <select id="sort-order-dropdown" class="text-stone-600 hover:cursor-pointer ">
                         <option value="P-Name_AZ" selected>Product Name (A-Z)</option>
                         <option value="P-Name_ZA">Product Name (Z-A)</option>
                         <option value="Price_LH">Price (Low to High)</option>
@@ -192,8 +194,8 @@
             <section id="selected-filters" class="flex justify-start items-center gap-4 mt-4">
                 <h2 class="text-lg font-semibold">Selected Filters:</h2>
                 <ul class="flex gap-4">
-                    <!-- This is the template we will use for generating these with JS
-                    <li>
+                     <!--This is the template we will use for generating these with JS-->
+                    <!-- <li>
                         CREDIT
                         The button will only show the X in the <img> tag when hovering. "hidden group-hover:block" applied to <img> and "group" applied to <button> are from this Stackoverflow answer
                             https://stackoverflow.com/a/67401616
@@ -237,7 +239,7 @@
         </section>
 
         <h2 class="text-center my-10 text-2xl font-semibold text-amber-900">Shop by Category</h2>
-        <ul class="category-list mb-15 grid justify-center gap-6 w-full mx-auto grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(10rem,15rem))]">
+        <ul class="category-list mb-15 grid w-full grid-cols-5 items-start gap-6">
             <li class="category-option text-center rounded-xl hover:shadow-md hover:bg-amber-100">
                 <!--I found this data-category attribute when I was looking at Sporting Life's website HTML-->
                 <button type="button" data-category="home" class="hover:cursor-pointer">
@@ -274,8 +276,54 @@
 
     <!---SINGLE PRODUCT VIEW--->
     <article id = "single-product" class="page-view w-full hidden">
-        <h2>SINGLE PRODUCT VIEW</h2>
-        <div>PLACEHOLDER FOR JS VIEW SWITCHING TESTING</div>
+        <nav class = "mb-6 test-sm tesxt-stone-600">
+            Home &gt;
+            <span span class = "product-category"></span> &gt;
+            <span span class = "product-breadcrumb-title"></span>
+        </nav>
+
+        <section class = "product-overview grid gap-8 md:grid-cols-2"> <!--https://www.geeksforgeeks.org/css/how-to-use-tailwind-css-grid/-->
+            <div>
+                <img class = "product-image h-96 w-full bg-stone-100 object-contain" alt = "">
+                <ul class = "product-images-list mt-3 flex gap-3"></ul>
+            </div>
+            <section class = "product-information">
+                <h2 class = "product-title mb-3 text-3xl font-semibold text-amber-900"></h2>
+                
+                <p class = "product-price mb-3 text-xl font-semibold"></p>
+                <p class = "mb-2 text-stone-600">SKU <span class = "product-sku"></span></p>
+                <p class = "product-rating mb-4 text-amber-800"></p>
+                
+                <ul class = "product-tags mb-4 flex flex-wrap gap-2"></ul>
+                
+                <p class = "product-stock mb-3 font-semibold"></p>
+                <p class = "product-description mb-6 leading-6"></p> <!--https://tailwindcss.com/docs/line-height-->
+
+                <label class = "mb-4 block">
+                    Quantity
+                    <input class = "product-quantity ml-2 w-20 rounded-sm border border-stone-300 p-2" type = "number" min = "1" value = "1">
+                </label>
+
+                <button type = "button" class = "product-add-to-cart rounded-sm bg-amber-800 px-6 py-2 font-semibold text-white hover:bg-amber-900 hover:cursor-pointer">
+                    Add to Cart
+                </button>
+            </section>
+        </section>
+
+        <section class = "product-details mt-8 mb-10">
+            <h3 class = "mb-3 text-xl font-semibold">Product Details</h3>
+            <section class = "grid grid-cols-2 gap-4">
+                <section class = "product-specifications h-64 overflow-y-auto border border-amber-300 bg-amber-50 p-5"><!--https://www.geeksforgeeks.org/css/tailwind-css-overflow/-->
+                    <h4 class = "mb-3 font-semibold text-amber-900">Specifications</h4>
+                    <ul class = "product-specifications-list"></ul>
+                </section>
+
+                <section class = "product-reviews h-64 overflow-y-auto border border-sky-300 bg-sky-50 p-5"> 
+                    <h4 class = "mb-3 font-semibold text-sky-900">Reviews</h4>
+                    <ul class = "product-reviews-list"></ul>
+                </section>
+            </section>
+        </section>
     </article>
 
     <!---CART VIEW--->
@@ -283,7 +331,7 @@
         <h2 class = "mb-10 text-center text-3xl font-semibold">Shopping Cart</h2>
         <p id = "cart-empty-message">Your shopping cart is empty.</p>
         <table class = "w-full text-left">
-            <thread class = "border-b border-stone-300"> <!--https://tailwindcss.com/docs/border-color-->
+            <thead class = "border-b border-stone-300"> <!--https://tailwindcss.com/docs/border-color-->
                 <tr class = "pb-3">
                     <th class = "pb-3">Items</th>
                     <th class = "pb-3 text-right">Price</th>
@@ -291,46 +339,21 @@
                     <th class = "pb-3 text-right">Subtotal</th>
                     <th></th>
                 </tr>
-            </thread>
+            </thead>
 
             <tbody class = "cart-items">
                 <!--Temp row used for a styling example-->
-                <tr class=" group border-b border-stone-200">
-                <td class="py-4 pr-4">
-                    <div class="flex items-center gap-4">
-                        <button type="button" class="text-sm text-amber-900 underline hover:cursor-pointer">
-                            Remove
-                        </button>
 
-                        <img
-                            src="https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp"
-                            alt="Essence Mascara Lash Princess"
-                            class="h-20 w-20 object-contain"
-                        >
-                        <span>Essence Mascara Lash Princess</span>
-                    </div>
-                </td>
-                <td class="text-right">$9.99</td>
-                <td class="text-center">2</td>
-                <td class="text-right">$19.98</td>
-                <td class = "w-10 pl-2">
-                    <!--https://stackoverflow.com/questions/60917112/displaying-button-when-hovering-over-div-in-tailwindcss-->
-                    <section class = "invisible flex flex-col gap-1 group-hover:visible group-focus-within:visible">
-                        <button type = "button" class = "rounded-sm-border">+</button>
-                        <button type = "button" class = "rounded-sm-border">-</button>
-                    </section>
-                </td>
-                </tr>
             </tbody>
         </table>
 
-        <section class = "mt-10 grid gap-10 ">
+        <section class = "rounded-xl bg-amber-50 p-6 text-center">
             <section>
                 <h3 class = "mb-3 text-xl font-semibold">Delivery</h3>
-                <section class = "mb-4 block">
+                <section class = "mb-4 flex flex-col items-center gap-4">
                     <label>
                         <p>Method</p>
-                        <select class = "delivery-method mt-1 block w-25 rounded-sm border
+                        <select id = "shipping-method" class = "delivery-method mt-1 block w-60 rounded-md p-2 text-center border
                                              border-stone-200 bg-white">
                             <option>Standard</option>
                             <option>Express</option>
@@ -340,7 +363,7 @@
                 
                 <label class = "block">
                     <p>Destination</p>
-                    <select class = "delivery-method mt-1 block w-25 rounded-sm border
+                    <select id = "shipping-destination" class = "delivery-method mt-1 block w-60 rounded-md p-2 text-center border
                                              border-stone-200 bg-white">
                         <option>Canada</option>
                         <option>United States</option>
@@ -352,47 +375,61 @@
 
             <section class = "border-t border-stone-300 pt-4">
                 <h3 class = "mb-3 text-xl font-semibold">Summary</h3>
-                <p class = "mb-3 flex justify-between">Merchandise</p>
-                <p class = "mb-3 flex justify-between">Shipping</p>
-                <p class = "mb-3 flex justify-between">Tax</p>
-                <p class = "mb-3 flex justify-between"><strong>Total</strong></p>
+                <p class = "mb-3 flex justify-between">Merchandise <span id = "merchandise-total">$0.00</span></p>
+                <p class = "mb-3 flex justify-between">Shipping <span id = "shipping-cost">$0.00</span></p>
+                <p class = "mb-3 flex justify-between">Tax <span id = "tax-amount">$0.00</span></p>
+                <p class = "mb-3 flex justify-between"><strong>Total <span id = "total-cost">$0.00</span></strong></p>
             </section>
             <button type = "button" class = "checkout-button mt-4 w-30 rounded-sm bg-sky-800
                 py-2 font-semibold text-white hover:bg-sky-600 hover:cursor-pointer">
-                Checkout</button>
-        <section>
+                Checkout
+            </button>
+        </section>
     </article>
 
 
     <!---ABOUT VIEW--->
         <dialog class = "about-dialog m-auto w-96 max-w-full rounded-md bg-white p-6"> <!--https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog-->
             <header class = "mb-5 flex items-center justify-between">
-                <button class = "about-close rounded-sm bg-amber-100 py-1 hover:bg-amber-200">close</button>
-                <h2 class = "text-2xl font-semibold text-amber-900"><strong>About Us</strong></h2>
+                <h2 class = "text-2xl font-semibold text-amber-900">
+                    <strong>About Us</strong>
+                </h2>
+                <button class = "about-close rounded-sm bg-amber-100 p-2 hover:bg-amber-200 hover:cursor-pointer">
+                    <!--<img src="assets/x_button.svg" class="w-4 h-4"/>-->
+                    Close
+                </button>
+                
             </header>
             <section class = "mb-5">
                 <h3 class = "mb-2 flex items-center gap-2 font-semibold text-amber-900">
                     Our Assignment
-                    <img src = "./assets/school.svg" alt = "school-logo">
+                    <img src = "./assets/school.svg" alt = "school-logo" class="w-8 h-8">
                 </h3>
                 <p>This product store was created for COMP 3612 Assignment 2 at Mount Royal University</p>
             </section>
             <section class = "mb-5">
                 <h3 class = "mb-2 flex items-center gap-2 font-semibold text-amber-900">
                     The Store
-                    <img src = "./assets/assignment.svg" alt = "book-logo">
+                    <img src = "./assets/assignment.svg" alt = "book-logo" class="w-8 h-8">
                 </h3>
                 <p>Our store uses HTML for its structure, Tailwind for CSS for the decor and Javascript for electricity, plumbing and utilities.</p>
             </section>
             <section class = "mb-5">
                 <h3 class = "mb-2 flex items-center gap-2 font-semibold text-amber-900">
+                    Credits
+                    <img src="./assets/format_quote.svg" alt = "quotes" class="w-6 h-6"/>
+                </h3>
+                <p>Our store uses <a href="https://fonts.google.com/icons" target="_blank" class="underline">Google Material Design 3</a> Icons and the <a href="https://mtroyal.ca" target="_blank" class="underline">Mount Royal University</a> logo in various places on the website.</p>
+            </section>
+            <section class = "mb-5">
+                <h3 class = "mb-2 flex items-center gap-2 font-semibold text-amber-900">
                     Our Team
-                    <img src = "./assets/group.svg" alt = "group-logo">
+                    <img src = "./assets/group.svg" alt = "group-logo" class="w-8 h-8">
                 </h3>
                 <p>Ty Wagner and Parth Satikumar</p>
             </section>
             <footer class = "about-footer border-t border-amber-200 pt-4">
-                <a href = "https://github.com/psatikumar1/COMP_3612_A2">
+                <a href = "https://github.com/psatikumar1/COMP_3612_A2" target="_blank" class="hover:underline">
                     View our GitHub Repository
                 </a>
             </footer>
@@ -404,7 +441,7 @@
         <h2 class="text-[15px] font-semibold">Company</h2>
         <ul class="mt-2 mb-4">
             <li class="mb-2">
-                <button type = "button" class = about-footer-button hover:underline">
+                <button type = "button" id="about-footer-btn" class="about-button hover:underline hover:cursor-pointer">
                     About us
                 </button>
             </li>
