@@ -266,9 +266,9 @@ export function installCartEventListeners(){
 
     const destinationSelect = document.querySelector("#shipping-destination");
     destinationSelect.addEventListener("change", updateCartSummary);
-
+    const checkoutButton = document.querySelector(".checkout-button"); //For the toast message
+    checkoutButton.addEventListener("click", checkout);
     displayCart();
-
 }
 
 function addCartButton(card, product){
@@ -375,6 +375,30 @@ function removeCartItem(productId){
 function saveCart(){
     localStorage.setItem("comp3612-cart", JSON.stringify(cart));
 }
+
+/**
+ * Expty the cart, return Home, display the toaster message
+ */
+function checkout(){
+    cart = [];
+    saveCart();
+    displayCart();
+    showToast();
+    views.showView("home");
+}
+
+/**
+ * Toaster message to screen
+ */
+function showToast(){
+    const toast = document.querySelector(".toast");
+    toast.classList.remove("hidden");
+    
+    setTimeout(() => { //https://projectai.in/projects/73c6739d-94ee-4908-9499-ce9989282f87/tasks/21540d24-ff38-4d13-8b6f-d9c0da718e1e
+        toast.classList.add("hidden");
+    }, 3000);
+}
+
 
 /**
  * Calculate and display the totals
