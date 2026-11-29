@@ -187,11 +187,11 @@ function updateProductsShowing(products) {
     showProducts(visibleProducts);
 }
 
-function showProducts(visibleProducts) {
+export function showProducts(visibleProducts) {
     console.log(`Displaying: ${visibleProducts.length} products`);
 
     const searchResults = document.querySelector("#search-results");
-    searchResults.innerHTML = "";
+    searchResults.textContent = "";
     for (const product of visibleProducts) {
         const productCard = createCard(product);
         searchResults.appendChild(productCard);
@@ -217,9 +217,9 @@ function createCardButton(product) {
     cardButton.addEventListener("click", openHomeProduct);
     
     const productCardImgContainer = document.createElement("div");
-    productCardImgContainer.className = "product-card-img bg-stone-200 hover:cursor-pointer aspect-square";
+    productCardImgContainer.className = "product-card-img bg-stone-200 hover:cursor-pointer aspect-square rounded-lg overflow-hidden";
     const img = document.createElement("img");
-    img.className = "w-full";
+    img.className = "w-full duration-300 hover:scale-110";
     img.src = product.thumbnail;
     productCardImgContainer.appendChild(img);
 
@@ -514,7 +514,7 @@ function populateRatingAccordion(accordion, products) {
         span.className = "ml-1 flex gap-[0.5]";
         for (let i = 1; i < numStars + 1; i++) {
             const img = document.createElement("img");
-            img.src = "../assets/star_rate.svg";
+            img.src = "./assets/star_rate.svg";
             img.className = "w-5 h-5";
             span.append(img);
         }

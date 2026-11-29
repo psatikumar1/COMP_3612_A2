@@ -2,6 +2,7 @@ import { Accordion } from "./accordion.js";
 import { ViewManager } from "./viewManager.js";
 import { fetchData } from "./dataFetcher.js";
 import { fetchProduct } from "./dataFetcher.js";
+import {showProducts} from "./browse.js";
 
 let currentProduct = null;
 let cart = [];
@@ -161,8 +162,9 @@ async function openCategoryProducts(category, categoryName){
 function displayBrowseProducts(products, categoryName){
 
     //Clear the previous results and filters
-    const results = document.querySelector("#search-results");
-    results.textContent = "";
+    //const results = document.querySelector("#search-results");
+    //results.textContent = "";
+    
     const filter = document.querySelector("#selected-filters ul");
     filter.textContent = "";
     
@@ -175,18 +177,19 @@ function displayBrowseProducts(products, categoryName){
     const sortOrder = document.querySelector("#sort-order-dropdown");
     sortOrder.value = "P-Name_AZ";
 
-    for(let product of products){
+    /*for(let product of products){
         const card = createBrowseProductCard(product);
         results.appendChild(card);
-    }
+    }*/
+    showProducts(products);
 }
 
 /**
  * Creates a product card in the Browse page
- */
+
 function createBrowseProductCard(product){
     const card = document.createElement("article");
-    card.className = "product-card bg-white p-3";
+    card.className = "product-card bg-white p-3 rounded-xl shadow-sm duration-200 hover:-translate-y-1 hover: shadow-lg";
 
     const link = document.createElement("a");
     link.href = "#single-product";
@@ -213,7 +216,7 @@ function createBrowseProductCard(product){
     card.appendChild(link);
 
     return card;
-}
+} */
 
 
 
@@ -500,11 +503,11 @@ function createCartProductCell(item){
  * COnnect the home product card and the product detail buttons
  * to the functions that are called when clicked
  */
-export function installHomeProductEventListeners() {
+export function installHomeProductEventListeners(){
     const cards = document.querySelectorAll("#home .product-card-button");
-    for (const card of cards) {
-        card.addEventListener("click", openHomeProduct); 
-    }
+    for(let card of cards){
+        card.addEventListener("click", openHomeProduct);
+    } 
 }
 
 /** 
@@ -549,12 +552,13 @@ function displayProduct(product) {
     setProductText(".product-rating", stars + " " + product.rating + " / 5");
 
     const image = document.querySelector(".product-image");
-    image.src = product.images[0];
+    image.src = product.thumbnail;
     image.alt = product.title;
 
     const quantity = document.querySelector(".product-quantity");
     quantity.value = 1;
 
+    displayProductImages(product); // To show rest of the images from JSON in Single product view page 
     displayProductTags(product.tags);
     displayProductSpecifications(product);
     displayProductReviews(product.reviews);
@@ -584,6 +588,26 @@ function getStars(rating){
         }
     }
     return stars;
+}
+
+/**
+ * Displays the product images under the thumbnail
+ */
+function displayProductImages(product){
+    const list = document.querySelector(".product-images-list");
+    list.textContent = "";
+    if (product.images){ //JSON contains additional images
+        for (const imageUrl of product.images){
+            const item = document.createElement("li");
+            const image = document.createElement("img");
+            image.src = imageUrl;
+            image.className = "h-23 w-24 bg-stone-100 object-contain";
+
+            item.appendChild(image);
+            list.appendChild(item);
+
+        }
+    }
 }
 
 /**
