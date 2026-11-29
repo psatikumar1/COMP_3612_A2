@@ -417,7 +417,7 @@ function populateRatingAccordion(accordion, products) {
         span.className = "ml-1 flex gap-[0.5]";
         for (let i = 1; i < numStars + 1; i++) {
             const img = document.createElement("img");
-            img.src = "../assets/star_rate.svg";
+            img.src = "./assets/star_rate.svg";
             img.className = "w-5 h-5";
             span.append(img);
         }
