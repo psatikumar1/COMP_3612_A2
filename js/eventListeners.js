@@ -732,4 +732,3 @@ function closeAbout(){
     const aboutDialog = document.querySelector(".about-dialog")
     aboutDialog.close();
 }
-

@@ -31,8 +31,8 @@ export function ViewManager(views) {
         document.title = viewTitle;
 
         console.log(getActiveView());
-        if (viewName == "browse" && !browseLoaded) {
-            browseLoaded = true;
+        if (viewName == "browse" /*&& !browseLoaded*/) {
+            //browseLoaded = true;
             return startBrowseView();
         }
     }

@@ -1,6 +1,7 @@
 import { Accordion } from "./accordion.js";
 import { fetchData } from "./dataFetcher.js";
 import { openHomeProduct } from "./eventListeners.js";
+
 // List of objects given by the filter dataset
 // i.e. accordions = { brands: [], categories: []...}
 let accordions = {};
@@ -10,6 +11,7 @@ let selectedFilters = {brands: [],
                        tags: [],
                        price: [], // {rangeStr: str, low: number, high: number}
                        rating: []};
+
 const priceRanges = 
     [{range: "$0 - $10",    low: 0,   high: 10},
      {range: "$10 - $25",   low: 10,  high: 25},
@@ -19,7 +21,7 @@ const priceRanges =
      {range: "$500+",       low: 500, high: Number.MAX_SAFE_INTEGER}
     ];
 
-export async function initBrowse() { 
+export async function initBrowse() {
     const products = await fetchData();
 
     showProducts(products);
@@ -31,6 +33,9 @@ export async function initBrowse() {
 
     installBrowseAccordions(products);
     installFilterEvents(products);
+    installClearFilterEvents(products);
+    installResetFiltersButton(products);
+    resetAllFilters(products); 
 }
 
 function installFilterEvents(products) {
@@ -59,8 +64,97 @@ function installFilterEvents(products) {
                 (type === "price" ? filterItem.range : filterItem) !== name);
         }
         updateProductsShowing(products);
+        showSelectedFilters();
+        updateResetButtonVisibility();
     });
-    // detect change and show the "reset filters" button
+}
+
+function installResetFiltersButton(products) {
+    const button = document.querySelector("#reset-filters");
+    button.addEventListener("click", () => resetAllFilters(products));
+}
+
+function resetAllFilters(products) {
+    const checkboxes = document.querySelectorAll(`#filter input[type="checkbox"]:checked`);
+    for (let checkbox of checkboxes) {
+        checkbox.checked = false;
+    }
+
+    for (const type in selectedFilters) {
+        selectedFilters[type] = [];
+    }
+
+    showSelectedFilters();
+    updateProductsShowing(products);
+    updateResetButtonVisibility();
+}
+
+function updateResetButtonVisibility() {
+    const filters = Object.values(selectedFilters).some(list => list.length > 0);
+    document.querySelector("#reset-filters").classList.toggle("hidden", !filters);
+}
+
+function installClearFilterEvents(products) {
+    const ul = document.querySelector("#selected-filters ul");
+    ul.addEventListener("click", (e) => {
+        if (e.target.src) {
+            const filterToRemove = e.target.dataset.filterSelected;
+            const filterType = e.target.dataset.filterType;
+            const list = selectedFilters[filterType];
+            selectedFilters[filterType] = list.filter(filterItem =>
+                (filterType === "price" ? filterItem.range : filterItem) !== filterToRemove);
+            const checkboxes = document.querySelectorAll(`#${filterType}-dropdown-list input[type="checkbox"]:checked`);
+            for (let box of checkboxes) {
+                if (box.dataset.filterChecked === filterType 
+                    && box.dataset.attributeName === filterToRemove) {
+                    box.checked = false;
+                }
+            }
+            // // grab the parent and remove it from the ul
+            // const li = e.target.closest("li");
+            showSelectedFilters();
+            updateProductsShowing(products);
+            updateResetButtonVisibility();
+        }
+    });
+}
+
+function showSelectedFilters() {
+    const selectedFilterList = document.querySelector("#selected-filters ul");
+    selectedFilterList.innerHTML = "";
+    for (const type in selectedFilters) {
+        for (const filterItem of selectedFilters[type]) {
+            const li = createFilterListItem(filterItem, type);
+            selectedFilterList.appendChild(li);
+        }
+    }
+}
+
+function createFilterListItem(item, type) {
+    const li = document.createElement("li");
+    const button = document.createElement("button");
+    button.className = "remove-filter-button group flex items-center gap-1 border border-stone-300 p-1 hover:bg-stone-300";
+    const img = document.createElement("img");
+    img.className = "w-4 h-4 hidden group-hover:block";
+    img.src = "assets/x_button.svg";
+    img.dataset.filterSelected = getFilterItemText(item);
+    img.dataset.filterType = type;
+    const span = document.createElement("span");
+    span.className = "filter-text pb-0.5";
+    span.textContent = getFilterItemText(item);
+    button.append(span, img);
+    li.appendChild(button);
+    return li;
+}
+
+// This just detects if the item is a price, since price is a list of objects
+// rather than a list of strings like the other filter options.
+// It is the only special case, so no need to check for others.
+function getFilterItemText(item) {
+    if (typeof item == "string") {
+        return item;
+    }
+    return item.range;
 }
 
 function updateProductsShowing(products) {
