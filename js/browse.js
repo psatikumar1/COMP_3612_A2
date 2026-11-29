@@ -24,7 +24,7 @@ const priceRanges =
 export async function initBrowse() {
     const products = await fetchData();
 
-    showProducts(products);
+    updateProductsShowing(products);
     // remove old stuff (if it exists)
     for (const idx in accordions) {
         accordions[idx].destroy();
@@ -35,7 +35,51 @@ export async function initBrowse() {
     installFilterEvents(products);
     installClearFilterEvents(products);
     installResetFiltersButton(products);
-    resetAllFilters(products); 
+    installSortOrderDropdown(products);
+    resetAllFilters(products);
+}
+
+function installSortOrderDropdown(products) {
+    const dropdown = document.querySelector("#sort-order-dropdown");
+    dropdown.addEventListener("change", () => updateProductsShowing(products));
+}
+
+function sortProducts(products) {
+    const sortBy = document.querySelector("#sort-order-dropdown").value;
+    const compareTitle = (a, b) => a.title.localeCompare(b.title);
+    const afterDiscountPrice = (p) => p.price * (1 - p.discountPercentage / 100);
+    switch (sortBy) {
+        case "P-Name_AZ":
+            return products.sort((a,b) => compareTitle(a, b));
+        case "P-Name_ZA":
+            return products.sort((a,b) => compareTitle(b, a));
+        case "Price_LH":
+            return products.sort((a, b) => afterDiscountPrice(a) - afterDiscountPrice(b));
+        case "Price_HL":
+            return products.sort((a, b) => afterDiscountPrice(b) - afterDiscountPrice(a));
+        case "Category":
+            return products.sort(compareByCategory);
+        default:
+            return products;
+    }
+}
+
+function compareByCategory(a, b) {
+    if (!a.category || !b.category) {
+        return 0;
+    }
+
+    if (a.category < b.category) {
+        return -1;
+    }
+
+    if (a.category > b.category) {
+        return 1;
+    }
+
+    // same category, so compare the titles and return whichever should come first
+    return a.title.localeCompare(b.title);
+
 }
 
 function installFilterEvents(products) {
@@ -85,8 +129,15 @@ function resetAllFilters(products) {
     }
 
     showSelectedFilters();
+    resetDropdownSort();
     updateProductsShowing(products);
     updateResetButtonVisibility();
+}
+
+// Resets dropdown sort menu
+function resetDropdownSort() {
+    const dropdown = document.querySelector("#sort-order-dropdown");
+    dropdown.value = "P-Name_AZ";
 }
 
 function updateResetButtonVisibility() {
@@ -160,7 +211,7 @@ function getFilterItemText(item) {
 function updateProductsShowing(products) {
     const {brands, category, tags, price, rating} = selectedFilters;
 
-    const visibleProducts = products.filter(product => {
+    let visibleProducts = products.filter(product => {
         // if the length of any list is empty, we show all since no selection does not mean
         // "show none"
         const showBrand = brands.length == 0 || 
@@ -183,8 +234,13 @@ function updateProductsShowing(products) {
         return showBrand && showCategory && showTags && showPrice && showRating;
     });
     console.log(selectedFilters);
+    sortProductsBySortOrder(visibleProducts);
+    showProducts(sortProducts(visibleProducts));
+}
 
-    showProducts(visibleProducts);
+function sortProductsBySortOrder(products) {
+    const sortOrder = document.querySelector("#sort-order-dropdown").value;
+
 }
 
 export function showProducts(visibleProducts) {
