@@ -83,7 +83,7 @@ function createSubCategoryList(parentButton, group){
         button.type = "button";
         button.dataset.category = subcategory.category;
         button.textContent = subcategory.name;
-        button.className = "subcategory-option rounded-md hover:bg-amber-100";
+        button.className = "subcategory-option rounded-md hover:bg-amber-100 hover:cursor-pointer px-2 py-1";
         button.addEventListener("click", openSubcategory);
 
         item.appendChild(button);
