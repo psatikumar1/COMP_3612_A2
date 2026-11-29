@@ -373,13 +373,15 @@
             </section>
         </section>
 
-            <section class = "border-t border-stone-300 pt-4">
-                <h3 class = "mb-3 text-xl font-semibold">Summary</h3>
-                <p class = "mb-3 flex justify-between">Merchandise <span id = "merchandise-total">$0.00</span></p>
-                <p class = "mb-3 flex justify-between">Shipping <span id = "shipping-cost">$0.00</span></p>
-                <p class = "mb-3 flex justify-between">Tax <span id = "tax-amount">$0.00</span></p>
-                <p class = "mb-3 flex justify-between"><strong>Total <span id = "total-cost">$0.00</span></strong></p>
-            </section>
+                <section class="mx-auto w-full border-t border-stone-300 pt-4">
+                    <h3 class="mb-3 text-center text-xl font-semibold">Summary</h3>
+                    <div class="grid grid-cols-[auto_auto] gap-x-30 gap-y-3 justify-center">
+                        <span class="text-right">Merchandise</span> <span id="merchandise-total">$0.00</span>
+                        <span class="text-right">Shipping</span>    <span id="shipping-cost">$0.00</span>
+                        <span class="text-right">Tax</span>         <span id="tax-amount">$0.00</span>
+                        <span class="text-right font-semibold">Total</span> <span id="total-cost" class="font-semibold">$0.00</span>
+                    </div>
+                </section>
             <button type = "button" class = "checkout-button mt-4 w-30 rounded-sm bg-sky-800
                 py-2 font-semibold text-white hover:bg-sky-600 hover:cursor-pointer">
                 Checkout
@@ -455,6 +457,8 @@
         <p class="mt-4">Copyright &copy COMP3612 2026</p>
     </section>
 </footer>
-
+<div class = "toast fixed right-6 bottom-6 hidden rounded-md bg-stone-800 px-6 py-4 font-semibold text-white shadow-lg"> <!--Make the toaster message sit outside the views-->>
+    Thank you for shopping with us!
+</div>
 </body>
 </html>

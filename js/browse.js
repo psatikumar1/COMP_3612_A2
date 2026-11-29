@@ -64,6 +64,14 @@ function sortProducts(products) {
     }
 }
 
+/**
+ * @brief Compares the two products and returns a number. Meant to be 
+ * used with the Array.sort() function as the numbers indicate to the Array.sort()
+ * which product (or list item) to prioritize
+ * @param {*} a product A 
+ * @param {*} b product B 
+ * @returns number indicating which of (a,b) to prioritize
+ */
 function compareByCategory(a, b) {
     if (!a.category || !b.category) {
         return 0;
@@ -82,6 +90,12 @@ function compareByCategory(a, b) {
 
 }
 
+/**
+ * @brief Installs fitler event delegation for detecting
+ * which filter was checked and adds that checked filter to the
+ * selectedFilters list
+ * @param {*} products 
+ */
 function installFilterEvents(products) {
     // add to selectedFilters list
     const filter = document.querySelector("#filter");
@@ -113,11 +127,22 @@ function installFilterEvents(products) {
     });
 }
 
+/**
+ * @brief Installs the reset all filters button and accompanying event listener. 
+ * @param {*} products list of products so the correct products can be shown
+ * after the filters are reset
+ */
 function installResetFiltersButton(products) {
     const button = document.querySelector("#reset-filters");
     button.addEventListener("click", () => resetAllFilters(products));
 }
 
+/**
+ * @brief Event listener function that actually performs the filter resets
+ * (this includes the selectedFilters list being completely cleared)
+ * @param {*} products list of products to show so the correct products can
+ * be refreshed on the page
+ */
 function resetAllFilters(products) {
     const checkboxes = document.querySelectorAll(`#filter input[type="checkbox"]:checked`);
     for (let checkbox of checkboxes) {
