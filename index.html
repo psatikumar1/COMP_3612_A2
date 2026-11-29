@@ -234,7 +234,7 @@
 
     <!--CATEGORY VIEW-->
     <article id = "category" class="page-view w-full hidden">
-        <section id="category-hero" class="w-full flex flex-col items-center">
+        <section id="category-hero" class="relative mt-4 overflow-hidden rounded-2xl shadow-lg">
             <img src="assets/comp3612_hero.webp" alt="category-hero-img" class="h-90 w-full object-cover">
         </section>
 
@@ -276,10 +276,10 @@
 
     <!---SINGLE PRODUCT VIEW--->
     <article id = "single-product" class="page-view w-full hidden">
-        <nav class = "mb-6 test-sm tesxt-stone-600">
-            Home &gt;
-            <span span class = "product-category"></span> &gt;
-            <span span class = "product-breadcrumb-title"></span>
+        <nav class = "mt-4 mb-6 flex flex-wrap items-center gap-2 text-sm font-semibold text-stone-600">
+            <span class = "rounded-sm bg-amber-900 px-3 py-1 text-white">Home</span>&gt;
+            <span class = "product-category rounded-sm bg-amber-700 px-3 py-1 text-white text-transorm: capitalize"></span> &gt; <!--https://tailwindcss.com/docs/text-transform-->
+            <span class = "product-breadcrumb-title rounded-sm bg-amber-200 px-3 py-1 text-amber-950"></span>
         </nav>
 
         <section class = "product-overview grid gap-8 md:grid-cols-2"> <!--https://www.geeksforgeeks.org/css/how-to-use-tailwind-css-grid/-->
@@ -353,33 +353,33 @@
                 <section class = "mb-4 flex flex-col items-center gap-4">
                     <label>
                         <p>Method</p>
-                        <select id = "shipping-method" class = "delivery-method mt-1 block w-60 rounded-md p-2 text-center border
-                                             border-stone-200 bg-white">
-                            <option>Standard</option>
-                            <option>Express</option>
-                            <option>Priority</option>
+                        <select id = "shipping-method" class = "delivery-method mt-1 block w-60 rounded-md p-2 text-center border border-stone-200 bg-white hover:cursor-pointer">
+                            <option class = "hover:cursor-pointer">Standard</option>
+                            <option class = "hover:cursor-pointer">Express</option>
+                            <option class = "hover:cursor-pointer">Priority</option>
                         </select>
                     </label>
                 
                 <label class = "block">
                     <p>Destination</p>
-                    <select id = "shipping-destination" class = "delivery-method mt-1 block w-60 rounded-md p-2 text-center border
-                                             border-stone-200 bg-white">
-                        <option>Canada</option>
-                        <option>United States</option>
-                        <option>International</option>
+                    <select id = "shipping-destination" class = "delivery-method mt-1 block w-60 rounded-md p-2 text-center border border-stone-200 bg-white hover:cursor-pointer">
+                        <option class = "hover:cursor-pointer">Canada</option>
+                        <option class = "hover:cursor-pointer">United States</option>
+                        <option class = "hover:cursor-pointer">International</option>
                     </select>
                 </label>
             </section>
         </section>
 
-            <section class = "border-t border-stone-300 pt-4">
-                <h3 class = "mb-3 text-xl font-semibold">Summary</h3>
-                <p class = "mb-3 flex justify-between">Merchandise <span id = "merchandise-total">$0.00</span></p>
-                <p class = "mb-3 flex justify-between">Shipping <span id = "shipping-cost">$0.00</span></p>
-                <p class = "mb-3 flex justify-between">Tax <span id = "tax-amount">$0.00</span></p>
-                <p class = "mb-3 flex justify-between"><strong>Total <span id = "total-cost">$0.00</span></strong></p>
-            </section>
+                <section class="mx-auto w-full border-t border-stone-300 pt-4">
+                    <h3 class="mb-3 text-center text-xl font-semibold">Summary</h3>
+                    <div class="grid grid-cols-[auto_auto] gap-x-30 gap-y-3 justify-center">
+                        <span class="text-right">Merchandise</span> <span id="merchandise-total">$0.00</span>
+                        <span class="text-right">Shipping</span>    <span id="shipping-cost">$0.00</span>
+                        <span class="text-right">Tax</span>         <span id="tax-amount">$0.00</span>
+                        <span class="text-right font-semibold">Total</span> <span id="total-cost" class="font-semibold">$0.00</span>
+                    </div>
+                </section>
             <button type = "button" class = "checkout-button mt-4 w-30 rounded-sm bg-sky-800
                 py-2 font-semibold text-white hover:bg-sky-600 hover:cursor-pointer">
                 Checkout
@@ -437,24 +437,79 @@
 </main>
 
 <footer class="px-40 bg-amber-800 p-5 text-gray-200 items-bottom">
-    <nav>
-        <h2 class="text-[15px] font-semibold">Company</h2>
-        <ul class="mt-2 mb-4">
-            <li class="mb-2">
-                <button type = "button" id="about-footer-btn" class="about-button hover:underline hover:cursor-pointer">
-                    About us
-                </button>
-            </li>
-            <li class="mb-2">
-                <a href="https://github.com/psatikumar1/COMP_3612_A2" target="_blank" class="hover:underline">GitHub</a>
-            </li>
-        </ul>
-    </nav>
+    <div class="flex flex-row gap-16">
+        <nav>
+            <h2 class="text-[15px] font-semibold">Company</h2>
+            <ul class="mt-2 mb-4">
+                <li class="mb-2">
+                    <button type = "button" id="about-footer-btn" class="about-button hover:underline hover:cursor-pointer">
+                        About us
+                    </button>
+                </li>
+                <li class="mb-2">
+                    <a href="https://github.com/psatikumar1/COMP_3612_A2" target="_blank" class="hover:underline hover:cursor-pointer">GitHub</a>
+                </li>
+            </ul>
+        </nav>
+        <nav>
+            <h2 class="text-[15px] font-semibold">Customer Service</h2>
+            <ul class="mt-2 mb-4">
+                <li class="mb-2">
+                    <a class="hover:underline hover:cursor-pointer">
+                        Contact Us
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a class="hover:underline hover:cursor-pointer">
+                        Size Guide
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a class="hover:underline hover:cursor-pointer">
+                        Returns
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a class="hover:underline hover:cursor-pointer">
+                        Shipping Info
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <nav>
+            <h2 class="text-[15px] font-semibold">Get in Touch</h2>
+            <ul class="mt-2 mb-4">
+                <li class="mb-2">
+                    <a class="hover:underline hover:cursor-pointer">
+                        Newsletter
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a class="hover:underline hover:cursor-pointer">
+                        Facebook
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a class="hover:underline hover:cursor-pointer">
+                        Instagram
+                    </a>
+                </li>
+                <li class="mb-2">
+                    <a class="hover:underline hover:cursor-pointer">
+                        X
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    
     <section>
         <hr/>
         <p class="mt-4">Copyright &copy COMP3612 2026</p>
     </section>
 </footer>
-
+<div class = "toast fixed right-6 bottom-6 hidden rounded-md bg-stone-800 px-6 py-4 font-semibold text-white shadow-lg"> <!--Make the toaster message sit outside the views-->>
+    Thank you for shopping with us!
+</div>
 </body>
 </html>

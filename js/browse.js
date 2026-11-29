@@ -64,6 +64,14 @@ function sortProducts(products) {
     }
 }
 
+/**
+ * @brief Compares the two products and returns a number. Meant to be 
+ * used with the Array.sort() function as the numbers indicate to the Array.sort()
+ * which product (or list item) to prioritize
+ * @param {*} a product A 
+ * @param {*} b product B 
+ * @returns number indicating which of (a,b) to prioritize
+ */
 function compareByCategory(a, b) {
     if (!a.category || !b.category) {
         return 0;
@@ -82,6 +90,12 @@ function compareByCategory(a, b) {
 
 }
 
+/**
+ * @brief Installs fitler event delegation for detecting
+ * which filter was checked and adds that checked filter to the
+ * selectedFilters list
+ * @param {*} products 
+ */
 function installFilterEvents(products) {
     // add to selectedFilters list
     const filter = document.querySelector("#filter");
@@ -113,11 +127,22 @@ function installFilterEvents(products) {
     });
 }
 
+/**
+ * @brief Installs the reset all filters button and accompanying event listener. 
+ * @param {*} products list of products so the correct products can be shown
+ * after the filters are reset
+ */
 function installResetFiltersButton(products) {
     const button = document.querySelector("#reset-filters");
     button.addEventListener("click", () => resetAllFilters(products));
 }
 
+/**
+ * @brief Event listener function that actually performs the filter resets
+ * (this includes the selectedFilters list being completely cleared)
+ * @param {*} products list of products to show so the correct products can
+ * be refreshed on the page
+ */
 function resetAllFilters(products) {
     const checkboxes = document.querySelectorAll(`#filter input[type="checkbox"]:checked`);
     for (let checkbox of checkboxes) {
@@ -228,19 +253,26 @@ function updateProductsShowing(products) {
         
         // rating is actually a string here from the JSON data so we need to parse into int
         const showRating = rating.length == 0 ||
-            rating.some(rating => Math.floor(product.rating) === parseInt(rating)) ||
-            product.rating > 4; // floor will bring a rating of 4.9 down to 4, so anything > 4 && <= 5 won't be showns
-        
+            rating.some(rating => Math.max(1, Math.ceil(product.rating)) === parseInt(rating));
+
         return showBrand && showCategory && showTags && showPrice && showRating;
     });
     console.log(selectedFilters);
-    sortProductsBySortOrder(visibleProducts);
-    showProducts(sortProducts(visibleProducts));
+    visibleProducts = sortProducts(visibleProducts);
+    if (visibleProducts.length == 0 || !visibleProducts) {
+        displayNoMatchingProducts();
+    } else {
+        showProducts(sortProducts(visibleProducts));
+    }
 }
 
-function sortProductsBySortOrder(products) {
-    const sortOrder = document.querySelector("#sort-order-dropdown").value;
-
+function displayNoMatchingProducts() {
+    const resultsContainer = document.querySelector("#search-results");
+    resultsContainer.innerHTML = "";
+    const message = document.createElement("h3");
+    message.className = "justify-center items-center";
+    message.textContent = "No matching products.";
+    resultsContainer.appendChild(message);
 }
 
 export function showProducts(visibleProducts) {
