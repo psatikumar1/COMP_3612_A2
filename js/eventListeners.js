@@ -256,10 +256,10 @@ export function installCartEventListeners(){
     const productButton = document.querySelector(".product-add-to-cart");
     productButton.addEventListener("click", addToCart);
 
-    const homeButtons = document.querySelectorAll("#home .add-to-cart-btn");
-    for (let button of homeButtons){
-        button.addEventListener("click", addHomeToCart);
-    }
+    // const homeButtons = document.querySelectorAll("#home .add-to-cart-btn");
+    // for (let button of homeButtons){
+    //     button.addEventListener("click", addHomeToCart);
+    // }
 
     const methodSelect = document.querySelector("#shipping-method");
     methodSelect.addEventListener("change", updateCartSummary);
@@ -332,13 +332,17 @@ function addToCart(event){
     updateCart(currentProduct, quantity);
 }
 
-function updateCart(product, quantity){
+export function updateCart(product, quantity){
     const existingItem = cart.find(item => item.id === product.id);
 
     if (existingItem){
         existingItem.quantity += quantity;
     }else{
-        cart.push({id: product.id, title: product.title, price:product.price, thumbnail: product.thumbnail, quantity: quantity})
+        cart.push({id: product.id, 
+                   title: product.title,
+                   price: product.price * (1 - product.discountPercentage / 100),
+                   thumbnail: product.thumbnail,
+                   quantity: quantity})
     }
     saveCart();
     displayCart();
