@@ -1,6 +1,6 @@
 import { Accordion } from "./accordion.js";
 import { fetchData } from "./dataFetcher.js";
-import { openHomeProduct } from "./eventListeners.js";
+import { openHomeProduct, updateCart } from "./eventListeners.js";
 
 // List of objects given by the filter dataset
 // i.e. accordions = { brands: [], categories: []...}
@@ -261,7 +261,11 @@ export function createCard(product) {
     const addToCartBtn = document.createElement("button");
     addToCartBtn.className = "add-to-cart-btn my-1.5 bg-stone-800 rounded-md w-full text-white text-[16px] font-semibold py-1.5 hover:cursor-pointer hover:bg-stone-700";
     addToCartBtn.textContent = "Add to Cart";
+    // this is pretty bad since we're gonna have 194 event listeners LOL
+    // Will fix to event delegation if I have time
+    addToCartBtn.addEventListener("click", () => updateCart(product, 1));
     productCard.append(productCardBtn, addToCartBtn);
+
     return productCard;
 }
 
