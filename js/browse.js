@@ -253,19 +253,26 @@ function updateProductsShowing(products) {
         
         // rating is actually a string here from the JSON data so we need to parse into int
         const showRating = rating.length == 0 ||
-            rating.some(rating => Math.floor(product.rating) === parseInt(rating)) ||
-            product.rating > 4; // floor will bring a rating of 4.9 down to 4, so anything > 4 && <= 5 won't be showns
-        
+            rating.some(rating => Math.max(1, Math.ceil(product.rating)) === parseInt(rating));
+
         return showBrand && showCategory && showTags && showPrice && showRating;
     });
     console.log(selectedFilters);
-    sortProductsBySortOrder(visibleProducts);
-    showProducts(sortProducts(visibleProducts));
+    visibleProducts = sortProducts(visibleProducts);
+    if (visibleProducts.length == 0 || !visibleProducts) {
+        displayNoMatchingProducts();
+    } else {
+        showProducts(sortProducts(visibleProducts));
+    }
 }
 
-function sortProductsBySortOrder(products) {
-    const sortOrder = document.querySelector("#sort-order-dropdown").value;
-
+function displayNoMatchingProducts() {
+    const resultsContainer = document.querySelector("#search-results");
+    resultsContainer.innerHTML = "";
+    const message = document.createElement("h3");
+    message.className = "justify-center items-center";
+    message.textContent = "No matching products.";
+    resultsContainer.appendChild(message);
 }
 
 export function showProducts(visibleProducts) {

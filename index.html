@@ -234,7 +234,7 @@
 
     <!--CATEGORY VIEW-->
     <article id = "category" class="page-view w-full hidden">
-        <section id="category-hero" class="w-full flex flex-col items-center">
+        <section id="category-hero" class="relative mt-4 overflow-hidden rounded-2xl shadow-lg">
             <img src="assets/comp3612_hero.webp" alt="category-hero-img" class="h-90 w-full object-cover">
         </section>
 
@@ -276,10 +276,10 @@
 
     <!---SINGLE PRODUCT VIEW--->
     <article id = "single-product" class="page-view w-full hidden">
-        <nav class = "mb-6 test-sm tesxt-stone-600">
-            Home &gt;
-            <span span class = "product-category"></span> &gt;
-            <span span class = "product-breadcrumb-title"></span>
+        <nav class = "mt-4 mb-6 flex flex-wrap items-center gap-2 text-sm font-semibold text-stone-600">
+            <span class = "rounded-sm bg-amber-900 px-3 py-1 text-white">Home</span>&gt;
+            <span class = "product-category rounded-sm bg-amber-700 px-3 py-1 text-white text-transorm: capitalize"></span> &gt; <!--https://tailwindcss.com/docs/text-transform-->
+            <span class = "product-breadcrumb-title rounded-sm bg-amber-200 px-3 py-1 text-amber-950"></span>
         </nav>
 
         <section class = "product-overview grid gap-8 md:grid-cols-2"> <!--https://www.geeksforgeeks.org/css/how-to-use-tailwind-css-grid/-->
@@ -353,21 +353,19 @@
                 <section class = "mb-4 flex flex-col items-center gap-4">
                     <label>
                         <p>Method</p>
-                        <select id = "shipping-method" class = "delivery-method mt-1 block w-60 rounded-md p-2 text-center border
-                                             border-stone-200 bg-white">
-                            <option>Standard</option>
-                            <option>Express</option>
-                            <option>Priority</option>
+                        <select id = "shipping-method" class = "delivery-method mt-1 block w-60 rounded-md p-2 text-center border border-stone-200 bg-white hover:cursor-pointer">
+                            <option class = "hover:cursor-pointer">Standard</option>
+                            <option class = "hover:cursor-pointer">Express</option>
+                            <option class = "hover:cursor-pointer">Priority</option>
                         </select>
                     </label>
                 
                 <label class = "block">
                     <p>Destination</p>
-                    <select id = "shipping-destination" class = "delivery-method mt-1 block w-60 rounded-md p-2 text-center border
-                                             border-stone-200 bg-white">
-                        <option>Canada</option>
-                        <option>United States</option>
-                        <option>International</option>
+                    <select id = "shipping-destination" class = "delivery-method mt-1 block w-60 rounded-md p-2 text-center border border-stone-200 bg-white hover:cursor-pointer">
+                        <option class = "hover:cursor-pointer">Canada</option>
+                        <option class = "hover:cursor-pointer">United States</option>
+                        <option class = "hover:cursor-pointer">International</option>
                     </select>
                 </label>
             </section>
